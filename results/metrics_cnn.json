@@ -1,0 +1,13 @@
+{
+  "model": "cnn",
+  "params": 13706,
+  "test_acc": 0.9778,
+  "best_val_acc": 0.9954,
+  "best_epoch": 33,
+  "epochs": 60,
+  "train_seconds": 7.0,
+  "baselines": {
+    "logistic_regression": 0.9667,
+    "sklearn_mlp": 0.9722
+  }
+}

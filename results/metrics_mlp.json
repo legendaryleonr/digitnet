@@ -1,0 +1,13 @@
+{
+  "model": "mlp",
+  "params": 17226,
+  "test_acc": 0.9917,
+  "best_val_acc": 0.9861,
+  "best_epoch": 141,
+  "epochs": 150,
+  "train_seconds": 2.0,
+  "baselines": {
+    "logistic_regression": 0.9667,
+    "sklearn_mlp": 0.9722
+  }
+}
