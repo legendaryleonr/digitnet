@@ -1,0 +1,28 @@
+{
+  "machine": "x86_64, numpy 2.5.3",
+  "mlp": {
+    "params": 17226,
+    "test_acc_float": 0.9917,
+    "test_acc_int8": 0.9917,
+    "prediction_agreement": 1.0,
+    "weights_kb_fp32": 67.3,
+    "weights_kb_int8": 17.4,
+    "latency_ms_batch1": 0.015,
+    "latency_ms_batch360_fp64": 0.4,
+    "latency_ms_batch360_fp32": 0.2
+  },
+  "cnn": {
+    "params": 13706,
+    "test_acc_float": 0.9778,
+    "test_acc_int8": 0.9778,
+    "prediction_agreement": 1.0,
+    "weights_kb_fp32": 53.5,
+    "weights_kb_int8": 13.8,
+    "latency_ms_batch1": 0.153,
+    "latency_ms_batch360_fp64": 15.738,
+    "latency_ms_batch360_fp32": 12.283
+  },
+  "conv_im2col_ms": 12.269,
+  "conv_naive_loops_ms": 20.167,
+  "conv_speedup": 1.6
+}

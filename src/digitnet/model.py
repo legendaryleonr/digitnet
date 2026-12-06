@@ -48,15 +48,21 @@ class Sequential:
             # Dropout does nothing at inference time, so it is skipped
         return spec
 
-    def export_json(self, path, meta=None):
-        """Save the network (layer types + weights) for the browser demo."""
+    def export_json(self, path, meta=None, quantize=False):
+        """Save the network for the browser demo. With quantize=True, weights are
+        stored as int8 plus one float scale per tensor (about 4x smaller)."""
+        from .quantize import quantize_tensor  # local import avoids a cycle
         layers = []
         for s in self.describe():
             s = dict(s)
             for key in ("W", "b"):
                 if key in s:
                     arr = s[key]
-                    s[key] = {"data": arr.ravel().round(6).tolist(), "shape": list(arr.shape)}
+                    if quantize and key == "W":
+                        q, scale = quantize_tensor(arr)
+                        s[key] = {"q": q.ravel().tolist(), "scale": float(scale), "shape": list(arr.shape)}
+                    else:
+                        s[key] = {"data": arr.ravel().round(6).tolist(), "shape": list(arr.shape)}
             layers.append(s)
         with open(path, "w") as f:
             json.dump({"layers": layers, "meta": meta or {}}, f, separators=(",", ":"))
