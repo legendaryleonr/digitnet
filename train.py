@@ -86,7 +86,9 @@ def main():
         json.dump(metrics, f, indent=2)
     plot_curves(hist, f"results/training_curves_{tag}.png", tag.upper())
     plot_confusion(y_te, y_pred, f"results/confusion_matrix_{tag}.png", tag.upper())
-    model.export_json(f"demo/weights_{tag}.json", meta={"model": tag, "test_acc": test_acc})
+    # int8 weights for the browser demo: ~4x smaller download, same predictions
+    model.export_json(f"demo/weights_{tag}.json", meta={"model": tag, "test_acc": test_acc,
+                                                         "params": model.n_params()}, quantize=True)
     print(f"saved results/*_{tag}.* and demo/weights_{tag}.json")
 
 
